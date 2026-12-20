@@ -1,12 +1,13 @@
 # About me | Andikat Jacob Dennis
 
-This repository hosts my interactive resume showcasing 12+ years of experience as a Senior Software Engineer and Technical Lead. The responsive website features an animated timeline of my career, categorized technical skills, and downloadable PDF resume.
+This repository hosts my online resume: 13+ years of experience as a Sr. Software Staff Engineer and Technical Lead in C#, .NET, ASP.NET Core, SQL Server and Azure. The responsive page shows my career, grouped technical skills, certifications, awards, and a downloadable PDF resume.
 
-Built with pure HTML5, CSS3, and JavaScript, the portfolio highlights my expertise in .NET development, cloud technologies, and full-stack solutions. Key sections include professional experience at companies like Dynamic Selling Technologies and Harman Connected Services, along with my academic qualifications.
+Built with plain HTML, CSS and JavaScript. It covers my work at SARACA (consulting for Volvo), Searchspring, Servion, Harman (consulting for Philips), Panacea Medical Technologies and Tech27 Systems, my academic qualifications, and my free .NET interview-revision videos on YouTube.
 
 [View Live Portfolio](https://andikatjacobdennis.github.io/About-Me/)
 
 **Contact:**  
 📧 andikatjacobdennis@gmail.com  
 📞 (+91) 7022661402  
-💼 [LinkedIn](https://www.linkedin.com/in/andikatjacobdennis)
+💼 [LinkedIn](https://www.linkedin.com/in/andikatjacobdennis)  
+▶️ [YouTube](https://www.youtube.com/@Ajdcode)
