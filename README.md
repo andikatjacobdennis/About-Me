@@ -4,7 +4,7 @@ This repository hosts my online resume: 13+ years of experience as a Sr. Softwar
 
 Built with plain HTML, CSS and JavaScript. It covers my work at SARACA (consulting for Volvo), Searchspring, Servion, Harman (consulting for Philips), Panacea Medical Technologies and Tech27 Systems, my academic qualifications, and my free .NET interview-revision videos on YouTube.
 
-[View Live Portfolio](https://andikatjacobdennis.github.io/About-Me/)
+[View Live Portfolio](https://andikatjacobdennis.com/)
 
 **Contact:**  
 📧 andikatjacobdennis@gmail.com  
