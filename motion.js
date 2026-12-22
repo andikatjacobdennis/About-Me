@@ -67,12 +67,12 @@
 
   function step(now, dt) {
     if (now > nextSend) {
-      send(Math.floor(Math.random() * nodes.length), 5);
-      nextSend = now + (w < 700 ? 650 : 330);
+      send(Math.floor(Math.random() * nodes.length), 3);
+      nextSend = now + (w < 700 ? 2600 : 1500);
     }
     messages = messages.filter(m => {
       const a = nodes[m.from], b = nodes[m.to];
-      m.t += dt * 130 / Math.max(40, Math.hypot(a.x - b.x, a.y - b.y));
+      m.t += dt * 60 / Math.max(40, Math.hypot(a.x - b.x, a.y - b.y));
       if (m.t < 1) return true;
       b.glow = 1;
       const onward = b.links.filter(j => j !== m.from);
@@ -83,7 +83,7 @@
       m.hops--;
       return true;
     });
-    nodes.forEach(n => { n.glow = Math.max(0, n.glow - dt * 1.3); });
+    nodes.forEach(n => { n.glow = Math.max(0, n.glow - dt * .8); });
   }
 
   function draw(now) {
@@ -91,36 +91,36 @@
     const s = now / 1000;
     nodes.forEach(n => {
       // Nearer nodes shift further as the pointer moves, which gives the network depth.
-      n.x = n.ox + Math.cos(s * n.speed + n.phase) * 10 - look.x * 46 * n.depth;
-      n.y = n.oy + Math.sin(s * n.speed * 1.2 + n.phase) * 10 - look.y * 34 * n.depth;
+      n.x = n.ox + Math.cos(s * n.speed + n.phase) * 6 - look.x * 12 * n.depth;
+      n.y = n.oy + Math.sin(s * n.speed * 1.2 + n.phase) * 6 - look.y * 9 * n.depth;
       n.near = pointer ? clamp(1 - Math.hypot(n.x - pointer.x, n.y - pointer.y) / 190, 0, 1) : 0;
     });
     ctx.lineWidth = 1;
     nodes.forEach((a, i) => a.links.forEach(j => {
       if (j < i) return;
       const b = nodes[j];
-      ctx.strokeStyle = `rgba(143,190,235,${.1 + .2 * a.depth * b.depth + .5 * Math.max(a.near, b.near)})`;
+      ctx.strokeStyle = `rgba(143,190,235,${.06 + .13 * a.depth * b.depth + .12 * Math.max(a.near, b.near)})`;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
       ctx.stroke();
     }));
     nodes.forEach(n => {
-      const lit = Math.max(n.glow, n.near);
+      const lit = Math.max(n.glow, n.near) * .4;
       if (n.glow > 0) {
-        ctx.strokeStyle = `rgba(207,228,247,${n.glow * .6})`;
+        ctx.strokeStyle = `rgba(207,228,247,${n.glow * .22})`;
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.size + (1 - n.glow) * 16, 0, 6.29);
+        ctx.arc(n.x, n.y, n.size + (1 - n.glow) * 9, 0, 6.29);
         ctx.stroke();
       }
-      ctx.fillStyle = `rgba(170,208,243,${.55 * n.depth + (1 - .55 * n.depth) * lit})`;
+      ctx.fillStyle = `rgba(170,208,243,${.38 * n.depth + (1 - .38 * n.depth) * lit})`;
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.size * (.5 + n.depth * .7) + lit * 1.6, 0, 6.29);
       ctx.fill();
     });
     ctx.lineCap = 'round';
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(207,228,247,.6)';
     messages.forEach(m => {
       const a = nodes[m.from], b = nodes[m.to], tail = Math.max(0, m.t - .16);
       ctx.beginPath();
@@ -171,9 +171,9 @@
       const a = spin + i * Math.PI * 2 / techs.length;
       const [x, y] = onRing(a);
       const near = (Math.sin(a) + 1) / 2;
-      el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.68 + near * .36).toFixed(3)})`;
+      el.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.82 + near * .18).toFixed(3)})`;
       el.style.zIndex = Math.sin(a) > 0 ? 4 : 1;
-      el.style.backgroundColor = `color-mix(in srgb, #cfe4f7 ${Math.round(45 + near * 55)}%, #0c2136)`;
+      el.style.backgroundColor = `color-mix(in srgb, #cfe4f7 ${Math.round(14 + near * 12)}%, #0c2136)`;
     });
   }
   new ResizeObserver(sizeRing).observe(portrait);
@@ -185,7 +185,7 @@
     clock += dt * 1000;
     look.x += (aim.x - look.x) * Math.min(1, dt * 5);
     look.y += (aim.y - look.y) * Math.min(1, dt * 5);
-    spin += dt * .32;
+    spin += dt * .07;
     orbit();
     step(clock, dt);
     draw(clock);
@@ -214,8 +214,8 @@
     if (!frame) return;
     aim.x = pointer.x / box.width * 2 - 1;
     aim.y = pointer.y / box.height * 2 - 1;
-    photo.style.setProperty('--ty', `${(aim.x * 9).toFixed(1)}deg`);
-    photo.style.setProperty('--tx', `${(-aim.y * 7).toFixed(1)}deg`);
+    photo.style.setProperty('--ty', `${(aim.x * 2).toFixed(1)}deg`);
+    photo.style.setProperty('--tx', `${(-aim.y * 1.5).toFixed(1)}deg`);
   });
   hero.addEventListener('pointerleave', () => {
     pointer = null;
@@ -223,23 +223,13 @@
     photo.style.setProperty('--ty', '0deg');
     photo.style.setProperty('--tx', '0deg');
   });
-  hero.addEventListener('pointerdown', e => {
-    if (!frame || e.target.closest('a, button')) return;
-    const box = hero.getBoundingClientRect();
-    const x = e.clientX - box.left, y = e.clientY - box.top;
-    let best = 0;
-    nodes.forEach((n, i) => {
-      if (Math.hypot(n.x - x, n.y - y) < Math.hypot(nodes[best].x - x, nodes[best].y - y)) best = i;
-    });
-    for (let i = 0; i < 6; i++) send(best, 6);
-  });
   new ResizeObserver(build).observe(hero);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(hero);
   document.addEventListener('visibilitychange', run);
   build();
   run();
 
-  /* One mark for each lesson, and skills arriving one at a time */
+  /* One mark for each lesson, counted out */
   document.querySelectorAll('[data-count]').forEach(el => {
     const word = isNaN(el.dataset.count);
     const marks = document.createElement('span');
@@ -253,18 +243,6 @@
     });
     el.append(marks);
   });
-  document.querySelectorAll('.skills dd').forEach(dd => {
-    const items = dd.textContent.split(', ');
-    dd.textContent = '';
-    items.forEach((item, n) => {
-      const span = document.createElement('span');
-      span.className = 'skill';
-      span.textContent = n < items.length - 1 ? `${item},` : item;
-      span.style.setProperty('--n', n);
-      dd.append(span, ' ');
-    });
-  });
-
   /* A short recording played over the ClickTrail picture: three clicks, three steps */
   const shot = document.querySelector('.shot');
   if (!calm.matches && shot.animate) {
@@ -287,10 +265,7 @@
       };
       return { x, y, step: make('step', i + 1), ripple: make('ripple', '') };
     });
-    let playing = false;
     const play = () => {
-      if (playing) return;
-      playing = true;
       const at = (x, y) => `translate(${shot.clientWidth * x / 100}px,${shot.clientHeight * y / 100}px)`;
       const total = 4600, start = 900, gap = 1050;
       const path = [
@@ -301,17 +276,21 @@
         const hit = start + 250 + i * gap;
         path.push({ offset: hit / total, opacity: 1, transform: at(s.x, s.y) });
         path.push({ offset: (hit + 330) / total, opacity: 1, transform: at(s.x, s.y), easing: 'cubic-bezier(.5,0,.2,1)' });
-        s.ripple.animate([{ opacity: 1, transform: 'scale(.2)' }, { opacity: 0, transform: 'scale(1.5)' }], { delay: hit, duration: 650, easing: 'ease-out' });
-        s.step.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { delay: hit + 60, duration: 350, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+        s.ripple.animate([{ opacity: .6, transform: 'scale(.3)' }, { opacity: 0, transform: 'scale(1)' }], { delay: hit, duration: 650, easing: 'ease-out' });
+        s.step.animate([{ opacity: 0 }, { opacity: 1 }], { delay: hit + 60, duration: 350, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
       });
       path.push({ offset: 1, opacity: 0, transform: at(88, 80) });
       cursor.animate(path, total).finished.then(() => {
-        stops.forEach(s => s.step.animate([{ transform: 'scale(1)' }, { transform: 'scale(0)' }], { delay: 1500, duration: 300, fill: 'forwards' }));
-        setTimeout(() => { playing = false; }, 2000);
-      }, () => { playing = false; });
+        stops.forEach(s => s.step.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 1500, duration: 500, fill: 'forwards' }));
+      }, () => {});
     };
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); }, { threshold: .7 }).observe(shot);
-    shot.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(); });
+    // Plays once, the first time the picture is fully in view.
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      seen.disconnect();
+      play();
+    }, { threshold: .7 });
+    seen.observe(shot);
   }
 
   /* Content arriving as it is scrolled to. Only things below the first screen are ever hidden. */
@@ -323,7 +302,7 @@
     let order = 0;
     entries.forEach(e => {
       if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
-      e.target.style.setProperty('--wait', `${Math.min(order++, 6) * 70}ms`);
+      e.target.style.setProperty('--wait', `${Math.min(order++, 4) * 50}ms`);
       e.target.classList.add('in');
       reveal.unobserve(e.target);
     });
@@ -334,24 +313,6 @@
       el.classList.add('arrive');
       reveal.observe(el);
     });
-  }
-
-  /* Years of experience counting up */
-  const years = document.querySelector('.count');
-  const total = Number(years.textContent);
-  if (!calm.matches) {
-    const seen = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      seen.disconnect();
-      const start = performance.now();
-      (function count(now) {
-        const t = clamp((now - start) / 1100, 0, 1);
-        years.textContent = Math.round(total * (1 - (1 - t) ** 3));
-        if (t < 1) requestAnimationFrame(count);
-      })(start);
-      setTimeout(() => { years.textContent = total; }, 1500);
-    });
-    seen.observe(years);
   }
 
   /* Career line filling in, and the current section in the menu */
