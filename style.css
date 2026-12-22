@@ -281,7 +281,7 @@ footer { background: var(--ink); color: #c5d6e6; padding-block: 24px; font-size:
 
 .diver { display: none; position: fixed; z-index: 1; top: 0; right: max(0px, (100% - 1120px) / 2 - 190px); width: 180px; pointer-events: none; }
 .track .diver { display: block; }
-.turn { width: 116px; margin-inline: auto; }
+.turn { width: 94px; margin-inline: auto; }
 .bob { position: relative; aspect-ratio: 350 / 560; }
 .bob img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .bob img.on { opacity: 1; }
@@ -292,11 +292,11 @@ footer { background: var(--ink); color: #c5d6e6; padding-block: 24px; font-size:
 .splash { position: absolute; bottom: calc(100% - 22px); right: max(0px, (100% - 1120px) / 2 - 190px); width: 180px; fill: #d5ecff; opacity: 0; transform-origin: bottom; }
 @media (max-width: 900px) {
   .diver, .splash { width: 104px; right: 0; }
-  .turn { width: 84px; }
+  .turn { width: 68px; }
 }
 @media (max-width: 640px) {
   .diver, .splash { width: 58px; }
-  .turn { width: 50px; }
+  .turn { width: 42px; }
   .diver i, .diver i:nth-of-type(n) { width: 7px; height: 7px; border-width: 1px; }
   .atmos { height: 120px; }
   .cloud { opacity: .6; } .f1 { display: none; }

@@ -13,90 +13,90 @@ STYLE
 }
 
 1
-00:00:00.470 --> 00:00:04.863
-Meet Andikat Jacob Dennis, a senior software staff engineer in Bengaluru,
+00:00:00.439 --> 00:00:02.530
+Hi, I'm Andikat Jacob Dennis.
 
 2
-00:00:04.863 --> 00:00:07.210
-with more than 13 years in C# and .NET.
+00:00:02.530 --> 00:00:07.130
+I'm a senior software staff engineer in Bengaluru, and this is my journey so far.
 
 3
-00:00:07.990 --> 00:00:10.367
-At Panacea, Andikat was technical lead for
+00:00:07.957 --> 00:00:09.997
+I started at Tech27,
 
 4
-00:00:10.367 --> 00:00:12.969
-the software of two cancer-treatment machines.
+00:00:09.997 --> 00:00:14.187
+where I helped build a desktop app that plans deck space on oil rigs.
 
 5
-00:00:13.650 --> 00:00:17.560
-At Servion, the job was a platform that tests call centres.
+00:00:14.187 --> 00:00:16.697
+I also won the Best Employee Award.
 
 6
-00:00:17.560 --> 00:00:20.030
-It handles thousands of calls every minute.
+00:00:17.587 --> 00:00:19.357
+Next came Panacea.
 
 7
-00:00:20.800 --> 00:00:23.146
-Today, Andikat is a consultant for Volvo,
+00:00:19.357 --> 00:00:22.022
+For five years, I was the technical lead for
 
 8
-00:00:23.146 --> 00:00:27.020
-building production and engineering systems with teams in several countries.
+00:00:22.022 --> 00:00:24.667
+the software of two cancer-treatment machines.
 
 9
-00:00:27.710 --> 00:00:30.470
-Systems like these have many parts.
+00:00:25.749 --> 00:00:28.939
+Then, at Harman, I was a consultant for Philips.
 
 10
-00:00:30.470 --> 00:00:33.350
-A desktop app calls a web API.
+00:00:28.939 --> 00:00:33.029
+I built applications that register and activate medical machines.
 
 11
-00:00:33.350 --> 00:00:36.020
-The web API puts work on a queue.
+00:00:34.165 --> 00:00:38.095
+At Servion, I worked on a platform that tests call centres.
 
 12
-00:00:36.020 --> 00:00:39.400
-A service picks it up, and SQL Server keeps the result.
+00:00:38.095 --> 00:00:40.565
+It handles thousands of calls every minute.
 
 13
-00:00:40.901 --> 00:00:44.011
-In August 2026, SARACA gave Andikat its
+00:00:42.375 --> 00:00:45.635
+At Searchspring, I led the development of a platform
 
 14
-00:00:44.011 --> 00:00:46.981
-Customer Champion award, for outstanding performance.
+00:00:45.635 --> 00:00:48.145
+that manages product feeds for online shops.
 
 15
-00:00:47.666 --> 00:00:50.026
-Andikat also teaches.
+00:00:49.355 --> 00:00:52.745
+Today, I'm at SARACA, as a consultant for Volvo.
 
 16
-00:00:50.026 --> 00:00:52.389
-The YouTube channel has free lessons on Git,
+00:00:52.745 --> 00:00:55.835
+I build and support production and engineering systems,
 
 17
-00:00:52.389 --> 00:00:54.946
-SOLID, and all 23 design patterns.
+00:00:55.835 --> 00:00:58.625
+and I'm proud to have won our Customer Champion award.
 
 18
-00:00:55.626 --> 00:00:57.236
-And this video?
+00:00:59.758 --> 00:01:01.288
+I also love to teach.
 
 19
-00:00:57.236 --> 00:01:00.826
-It was drawn by ClickTrail, a free Windows app that Andikat built.
+00:01:01.288 --> 00:01:04.738
+On YouTube, I share free lessons for .NET developers.
 
 20
-00:01:01.551 --> 00:01:04.151
-Have a role or a project in mind?
+00:01:05.674 --> 00:01:09.654
+And I made this video with ClickTrail, a free Windows app that I built.
 
 21
-00:01:04.151 --> 00:01:05.771
-Get in touch.
+00:01:10.951 --> 00:01:14.551
+If you have a role or a project in mind, I'd love to hear from you.
 
 22
-00:01:05.771 --> 00:01:06.881
+00:01:14.551 --> 00:01:15.581
 Thanks for watching.
 
