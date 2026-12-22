@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,9 +53,10 @@
 
   <main id="main">
     <div class="hero">
+      <canvas aria-hidden="true"></canvas>
       <div class="wrap">
         <div>
-          <h1>Andikat Jacob Dennis</h1>
+          <h1><span>Andikat</span> <span>Jacob</span> <span>Dennis</span></h1>
           <p class="role">Sr. Software Staff Engineer at SARACA, consulting for Volvo</p>
           <p class="lead">I build enterprise desktop, web and distributed systems with C#, ASP.NET Core, SQL Server and Azure. I have led development of software for cancer-treatment machines, call-centre testing tools and e-commerce feed platforms. Today I build and support production and engineering systems with teams in several countries.</p>
           <div class="actions">
@@ -63,13 +64,14 @@
             <a class="btn" href="mailto:andikatjacobdennis@gmail.com">Email me</a>
           </div>
         </div>
-        <img src="portrait.jpg" width="460" height="460" alt="Portrait of Andikat Jacob Dennis">
+        <div class="portrait"><img src="portrait.jpg" width="460" height="460" alt="Portrait of Andikat Jacob Dennis"></div>
+        <button class="pause" type="button" hidden>Pause animation</button>
       </div>
     </div>
 
     <div class="facts">
       <div class="wrap">
-        <div><strong>13+ years</strong><span>C# and .NET, from desktop apps to distributed back ends</span></div>
+        <div><strong><span class="count">13</span>+ years</strong><span>C# and .NET, from desktop apps to distributed back ends</span></div>
         <div><strong>Medical devices</strong><span>Led software for two cancer-treatment machines</span></div>
         <div><strong>High-volume testing</strong><span>IVR test platform handling thousands of calls per minute</span></div>
         <div><strong>Customer Champion</strong><span>SARACA Townhall Award, Aug 2026</span></div>
@@ -188,7 +190,7 @@
       <div class="wrap">
         <h2>Projects and teaching</h2>
         <div class="feature">
-          <img src="clicktrail.jpg" loading="lazy" alt="ClickTrail: a review of recorded steps beside a class diagram from a ClickTrail video">
+          <div class="shot"><img src="clicktrail.jpg" width="1600" height="800" loading="lazy" alt="ClickTrail: a review of recorded steps beside a class diagram from a ClickTrail video"></div>
           <div>
             <h3>ClickTrail</h3>
             <p>A free app for Windows 10 and 11. Record a task once and turn it into a step-by-step guide and a video. It works offline, and recordings stay on your computer.</p>
@@ -200,9 +202,9 @@
           <h3>Free video lessons for .NET developers</h3>
           <p>I make interview-revision videos on YouTube at <a href="https://www.youtube.com/@Ajdcode">@Ajdcode</a>. Every lesson has tested code on GitHub.</p>
           <div class="rows">
-            <div><strong>Git Tutorial</strong><span class="muted">Beginner to advanced in 10 short parts, with 100 interview questions</span><a href="https://github.com/andikatjacobdennis/Git-Tutorial-Interview-Questions" aria-label="Code for the Git Tutorial">Code</a></div>
-            <div><strong>Design Patterns in C#</strong><span class="muted">All 23 patterns</span><a href="https://github.com/andikatjacobdennis/CSharp-Design-Patterns" aria-label="Code for Design Patterns in C#">Code</a></div>
-            <div><strong>SOLID Principles in C#</strong><span class="muted">All 5 principles</span><a href="https://github.com/andikatjacobdennis/CSharp-SOLID-Principles" aria-label="Code for SOLID Principles in C#">Code</a></div>
+            <div><strong>Git Tutorial</strong><span class="muted" data-count="10">Beginner to advanced in 10 short parts, with 100 interview questions</span><a href="https://github.com/andikatjacobdennis/Git-Tutorial-Interview-Questions" aria-label="Code for the Git Tutorial">Code</a></div>
+            <div><strong>Design Patterns in C#</strong><span class="muted" data-count="23">All 23 patterns</span><a href="https://github.com/andikatjacobdennis/CSharp-Design-Patterns" aria-label="Code for Design Patterns in C#">Code</a></div>
+            <div><strong>SOLID Principles in C#</strong><span class="muted" data-count="SOLID">All 5 principles</span><a href="https://github.com/andikatjacobdennis/CSharp-SOLID-Principles" aria-label="Code for SOLID Principles in C#">Code</a></div>
           </div>
         </div>
       </div>
@@ -270,5 +272,6 @@
 
   <footer><div class="wrap">© <span id="year">2026</span> Andikat Jacob Dennis</div></footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="motion.js?v=2"></script>
 </body>
 </html>
