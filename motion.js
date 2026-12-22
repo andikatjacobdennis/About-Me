@@ -205,6 +205,7 @@
   toggle.addEventListener('click', () => {
     paused = !paused;
     toggle.textContent = paused ? 'Play animation' : 'Pause animation';
+    root.classList.toggle('paused', paused);
     run();
   });
   hero.addEventListener('pointermove', e => {
@@ -296,7 +297,7 @@
   /* Content arriving as it is scrolled to. Only things below the first screen are ever hidden. */
   const groups = [
     '.facts .wrap > div', 'section h2', '.job > div', '.feature > *', '.lessons > h3', '.lessons > p',
-    '.rows > div', '.skills > div', '.three li', '.contact p', '.links a'
+    '#film p', '#film video', '.rows > div', '.skills > div', '.three li', '.contact p', '.links a'
   ];
   const reveal = new IntersectionObserver(entries => {
     let order = 0;
@@ -318,11 +319,53 @@
   /* Career line filling in, and the current section in the menu */
   const jobs = [...document.querySelectorAll('.job')];
   const links = [...document.querySelectorAll('.top nav a')];
-  const sections = [...document.querySelectorAll('main > section')];
+  const sections = [...document.querySelectorAll('main section')];
   root.classList.add('track');
   let queued = false;
+
+  /* The fall: from space, through the clouds, into the sea and down to the sand */
+  const diver = document.querySelector('.diver');
+  const turn = diver.querySelector('.turn');
+  const poses = [...diver.querySelectorAll('[data-pose]')];
+  const atmos = document.querySelector('.atmos');
+  const ocean = document.querySelector('.ocean');
+  const floor = document.querySelector('.floor');
+  const splash = document.querySelector('.splash');
+  const ease = t => t * t * (3 - 2 * t);
+  let wet = null;
+  function fall() {
+    const H = innerHeight, tall = turn.offsetHeight;
+    const depth = clamp(scrollY / Math.max(1, root.scrollHeight - H), 0, 1);
+    const sea = ocean.getBoundingClientRect().top;
+    const sand = floor.getBoundingClientRect().top + floor.clientHeight * .76;
+    const left = root.scrollHeight - H - scrollY;
+    const landing = ease(clamp(1.02 - left / (H * .4), 0, 1));
+    let y = H * (calm.matches ? .5 : .36 + .2 * depth);
+    y += (sand - tall / 2 - y) * landing;
+    const under = y > sea;
+    const pose = !under ? (y < atmos.getBoundingClientRect().top + atmos.clientHeight * .6 ? 'space' : 'sky')
+      : landing > .5 || calm.matches ? 'seabed' : 'dive';
+    let angle = 0;
+    if (!calm.matches) {
+      if (pose === 'space') angle = -10 + Math.sin(scrollY / 160) * 8;
+      else if (!under) angle = Math.sin(scrollY / 220) * 9 + 165 * ease(clamp(1 - (sea - y) / (H * .55), 0, 1));
+      else angle = (160 + Math.sin(scrollY / 170) * 14) * (1 - landing);
+    }
+    diver.style.transform = `translateY(${(y - tall / 2).toFixed(1)}px)`;
+    turn.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+    poses.forEach(img => img.classList.toggle('on', img.dataset.pose === pose));
+    if (wet !== null && wet !== under) {
+      splash.classList.remove('go');
+      void splash.getBoundingClientRect();
+      splash.classList.add('go');
+    }
+    wet = under;
+    diver.classList.toggle('wet', under);
+  }
+
   function onScroll() {
     queued = false;
+    fall();
     const line = innerHeight * .6;
     jobs.forEach(job => {
       const box = job.getBoundingClientRect();

@@ -23,7 +23,8 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: var(--blue); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
-.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+/* The lane on the right is kept free for the diver. */
+.wrap { --lane: 180px; width: min(1120px, 100% - 24px - var(--lane)); margin-left: clamp(24px, 100% - 1120px - var(--lane), (100% - 1120px) / 2); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 3; background: var(--white); padding: 10px 16px; }
 
@@ -43,7 +44,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hero .btn:hover, .hero .btn.main { background: var(--white); color: var(--ink); }
 .hero .btn.main:hover { background: var(--sky); border-color: var(--sky); }
 .top :focus-visible, .hero :focus-visible { outline-color: var(--sky); }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 40px; align-items: center; align-content: center; min-height: min(100svh - 190px, 720px); padding-block: 48px 76px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 40px; align-items: center; align-content: center; min-height: min(100svh - 190px, 720px); padding-block: 48px 76px; }
 .hero h1 { font-size: clamp(38px, 5.4vw, 62px); font-weight: 800; letter-spacing: -.02em; line-height: 1.04; }
 .role { margin-top: 18px; text-wrap: balance; font-size: clamp(20px, 2.2vw, 24px); font-weight: 600; line-height: 1.35; }
 .lead { margin-top: 14px; max-width: 58ch; font-size: 18px; }
@@ -56,7 +57,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* Key facts */
-.facts { background: var(--sky); }
+.facts { background: var(--sky); margin-block: -1px; position: relative; }
 .facts .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 36px; padding-block: 36px; }
 .facts strong { display: block; font-size: 21px; line-height: 1.25; margin-bottom: 4px; }
 .facts span { color: #33485c; font-size: 16px; line-height: 1.45; display: block; }
@@ -104,15 +105,15 @@ dt { font-weight: 700; }
 .three span { color: var(--muted); font-size: 16px; }
 
 /* Contact and footer */
-.contact { background: var(--sky); border: 0 !important; }
 .contact h2 { margin-bottom: 12px; }
 .contact p { max-width: 60ch; font-size: 18px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 26px; }
-.links a { color: var(--ink); font-weight: 600; padding-block: 8px; }
+.links a { color: inherit; font-weight: 600; padding-block: 8px; }
 footer { background: var(--ink); color: #c5d6e6; padding-block: 24px; font-size: 16px; }
 
 @media (max-width: 900px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; }
+  .wrap { --lane: 104px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; }
   .portrait { width: 200px; }
   .facts .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .job, .skills > div { grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; }
@@ -122,6 +123,8 @@ footer { background: var(--ink); color: #c5d6e6; padding-block: 24px; font-size:
 
 @media (max-width: 640px) {
   body { font-size: 16px; }
+  .wrap { --lane: 58px; margin-left: 20px; width: calc(100% - 20px - var(--lane)); }
+  .top .wrap { --lane: 20px; }
   .top .wrap { flex-wrap: wrap; gap: 0 20px; padding-block: 8px; }
   .top nav { gap: 0 18px; font-size: 15px; }
   .top nav a { padding-block: 8px; }
@@ -231,8 +234,84 @@ footer { background: var(--ink); color: #c5d6e6; padding-block: 24px; font-size:
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media print {
-  .top, .actions, .feature img, .hero canvas, .pause, .ring, .tech, .marks { display: none; }
+  .top, .actions, .feature img, .hero canvas, .pause, .ring, .tech, .marks, .diver, .atmos, #film, .cloud, .fish, .waves, .splash, .floor { display: none !important; }
+  .ocean, .facts, #experience { background: none; color: #000; --blue: #0a4fc4; --muted: #444; --line: #ccc; }
   body { font-size: 11pt; }
   section { padding-block: 16pt; }
   .job { break-inside: avoid; }
+}
+
+/* The scenery: space at the top, then clouds, then the sea, down to the sand */
+.atmos { position: relative; height: 191px; margin-top: -1px; background: linear-gradient(var(--ink), #1f5688 34%, #7fb6e2 72%, var(--sky)); overflow: clip; }
+#film, #experience { position: relative; border: 0; background: var(--sky); }
+#film > .wrap, #experience > .wrap, .ocean section > .wrap { position: relative; }
+#experience { padding-bottom: 170px; background: linear-gradient(var(--sky), #e8f3fc 30%, #e8f3fc 70%, #cbe5f7); --line: #b3cbe0; }
+#film { padding-bottom: 0; }
+#film h2 { margin-bottom: 10px; }
+#film video { display: block; width: 100%; max-width: 900px; height: auto; aspect-ratio: 16 / 9; margin-top: 26px; border-radius: 12px; background: var(--ink); }
+.cloud { position: absolute; width: 240px; fill: #fff; overflow: visible; }
+.ocean section { position: relative; }
+.c1 { left: 6%; bottom: 14px; width: 210px; opacity: .55; }
+.c2 { left: 58%; bottom: 40px; width: 280px; opacity: .4; }
+.c3 { right: -40px; top: 60px; width: 300px; opacity: .75; }
+.c4 { right: -70px; top: 16%; width: 330px; opacity: .95; }
+.c5 { left: -90px; top: 44%; width: 300px; opacity: .9; }
+.c6 { right: -50px; top: 72%; width: 280px; opacity: .95; }
+#film, #experience, .atmos { overflow: clip; }
+
+.ocean {
+  position: relative; color: var(--white); background: linear-gradient(#0e608f, #0a4570 38%, #072d4c 74%, #051f36);
+  --blue: #bfe0ff; --muted: #c9deef; --line: rgb(255 255 255 / .2);
+}
+.ocean .btn { border-color: currentColor; }
+.waves { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 64px; fill: #0e608f; }
+.waves .far { fill: #4c9fce; }
+.shot .step { background: #0a4fc4; }
+.shot .ripple { border-color: #0a4fc4; }
+.marks.word i { color: var(--ink); }
+.fish { position: absolute; width: 84px; fill: #4fa3cf; opacity: .45; }
+.fish circle { fill: #06263f; }
+.f1 { right: 34%; top: 46px; }
+.f2 { right: 44%; bottom: 26px; width: 64px; transform: scaleX(-1); }
+.contact { border: 0 !important; padding-bottom: 40px; }
+.floor { display: block; width: 100%; height: 170px; overflow: visible; margin-bottom: -1px; }
+.floor .sand { fill: #d9b77c; }
+.floor .star { fill: #e2674c; }
+.weed path { fill: none; stroke: #2f9e78; stroke-width: 10; stroke-linecap: round; }
+
+.diver { display: none; position: fixed; z-index: 1; top: 0; right: max(0px, (100% - 1120px) / 2 - 190px); width: 180px; pointer-events: none; }
+.track .diver { display: block; }
+.turn { width: 116px; margin-inline: auto; }
+.bob { position: relative; aspect-ratio: 350 / 560; }
+.bob img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.bob img.on { opacity: 1; }
+.diver i { display: none; position: absolute; left: 62%; top: 10%; width: 12px; height: 12px; border: 2px solid #d5ecff; border-radius: 50%; }
+.diver.wet i { display: block; }
+.diver i:nth-of-type(2) { left: 46%; width: 8px; height: 8px; }
+.diver i:nth-of-type(3) { left: 70%; width: 17px; height: 17px; }
+.splash { position: absolute; bottom: calc(100% - 22px); right: max(0px, (100% - 1120px) / 2 - 190px); width: 180px; fill: #d5ecff; opacity: 0; transform-origin: bottom; }
+@media (max-width: 900px) {
+  .diver, .splash { width: 104px; right: 0; }
+  .turn { width: 84px; }
+}
+@media (max-width: 640px) {
+  .diver, .splash { width: 58px; }
+  .turn { width: 50px; }
+  .diver i, .diver i:nth-of-type(n) { width: 7px; height: 7px; border-width: 1px; }
+  .atmos { height: 120px; }
+  .cloud { opacity: .6; } .f1 { display: none; }
+  #experience { padding-bottom: 120px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes bob { from { transform: translateY(-5px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
+  @keyframes bubble { from { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } to { transform: translate(8px, -110px); opacity: 0; } }
+  @keyframes splash { 0% { transform: scaleY(0); opacity: 1; } 35% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(.1); opacity: 0; } }
+  .diver, .turn { transition: transform .3s ease-out; }
+  .bob img { transition: opacity .25s; }
+  .bob { animation: bob 3.2s ease-in-out infinite alternate; }
+  .diver i { animation: bubble 3s ease-out infinite; opacity: 0; }
+  .diver i:nth-of-type(2) { animation-delay: 1s; }
+  .diver i:nth-of-type(3) { animation-delay: 1.9s; }
+  .splash.go { animation: splash .8s ease-out; }
+  .paused .bob, .paused .diver i { animation-play-state: paused; }
 }
