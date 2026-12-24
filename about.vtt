@@ -21,82 +21,138 @@ Hi, I'm Andikat Jacob Dennis.
 I'm a senior software staff engineer in Bengaluru, and this is my journey so far.
 
 3
-00:00:07.957 --> 00:00:09.997
-I started at Tech27,
+00:00:08.083 --> 00:00:10.509
+First stop: Tech27.
 
 4
-00:00:09.997 --> 00:00:14.187
-where I helped build a desktop app that plans deck space on oil rigs.
+00:00:10.509 --> 00:00:12.878
+An oil rig has very little space.
 
 5
-00:00:14.187 --> 00:00:16.697
-I also won the Best Employee Award.
+00:00:12.878 --> 00:00:17.046
+So I helped build a C# app that plans where everything goes.
 
 6
-00:00:17.587 --> 00:00:19.357
-Next came Panacea.
+00:00:17.046 --> 00:00:20.390
+Then I rebuilt a tracking system in ASP.NET.
 
 7
-00:00:19.357 --> 00:00:22.022
-For five years, I was the technical lead for
+00:00:20.390 --> 00:00:22.583
+And I won the Best Employee Award!
 
 8
-00:00:22.022 --> 00:00:24.667
-the software of two cancer-treatment machines.
+00:00:23.583 --> 00:00:27.333
+Next came Panacea, and two machines that treat cancer.
 
 9
-00:00:25.749 --> 00:00:28.939
-Then, at Harman, I was a consultant for Philips.
+00:00:27.333 --> 00:00:29.632
+I led their software for five years.
 
 10
-00:00:28.939 --> 00:00:33.029
-I built applications that register and activate medical machines.
+00:00:29.632 --> 00:00:31.722
+The screens were WPF.
 
 11
-00:00:34.165 --> 00:00:38.095
-At Servion, I worked on a platform that tests call centres.
+00:00:31.722 --> 00:00:33.777
+The data lived in SQL Server.
 
 12
-00:00:38.095 --> 00:00:40.565
-It handles thousands of calls every minute.
+00:00:33.777 --> 00:00:36.733
+And WCF talked to the electronics.
 
 13
-00:00:42.375 --> 00:00:45.635
-At Searchspring, I led the development of a platform
+00:00:37.716 --> 00:00:42.964
+At Harman, I was a consultant for Philips, and I helped medical machines wake up.
 
 14
-00:00:45.635 --> 00:00:48.145
-that manages product feeds for online shops.
+00:00:42.964 --> 00:00:46.365
+My apps register each machine, then activate it.
 
 15
-00:00:49.355 --> 00:00:52.745
-Today, I'm at SARACA, as a consultant for Volvo.
+00:00:46.365 --> 00:00:52.046
+Inside, there was WPF, WCF, and ASP.NET Core.
 
 16
-00:00:52.745 --> 00:00:55.835
-I build and support production and engineering systems,
+00:00:53.283 --> 00:00:55.988
+At Servion, we called the call centres.
 
 17
-00:00:55.835 --> 00:00:58.625
-and I'm proud to have won our Customer Champion award.
+00:00:55.988 --> 00:00:58.368
+Thousands of calls, every minute!
 
 18
-00:00:59.758 --> 00:01:01.288
-I also love to teach.
+00:00:58.368 --> 00:01:00.667
+Don't worry, it was only a test.
 
 19
-00:01:01.288 --> 00:01:04.738
-On YouTube, I share free lessons for .NET developers.
+00:01:00.667 --> 00:01:06.143
+My tools were ASP.NET Core, SIP, and gRPC.
 
 20
-00:01:05.674 --> 00:01:09.654
-And I made this video with ClickTrail, a free Windows app that I built.
+00:01:07.550 --> 00:01:12.043
+At Searchspring, I led a platform that sends products to online shops.
 
 21
-00:01:10.951 --> 00:01:14.551
-If you have a role or a project in mind, I'd love to hear from you.
+00:01:12.043 --> 00:01:15.538
+Angular in front, ASP.NET Core behind.
 
 22
-00:01:14.551 --> 00:01:15.581
+00:01:15.538 --> 00:01:18.710
+We packed it in Docker, and sent it up to Azure.
+
+23
+00:01:19.716 --> 00:01:23.048
+Today, I'm at SARACA, as a consultant for Volvo.
+
+24
+00:01:23.048 --> 00:01:26.577
+I build and support production systems.
+
+25
+00:01:26.577 --> 00:01:28.807
+What keeps them moving?
+
+26
+00:01:28.807 --> 00:01:31.721
+.NET 10, Docker, and Kubernetes.
+
+27
+00:01:31.721 --> 00:01:34.726
+And I'm proud to have won our Customer Champion award.
+
+28
+00:01:36.050 --> 00:01:38.175
+I also love to teach.
+
+29
+00:01:38.175 --> 00:01:42.737
+My free YouTube lessons cover Git, design patterns, and SOLID.
+
+30
+00:01:42.737 --> 00:01:45.460
+And every lesson comes with tested code.
+
+31
+00:01:46.449 --> 00:01:47.565
+And this video?
+
+32
+00:01:47.565 --> 00:01:52.011
+I made it with ClickTrail, a free Windows app that I built in C#.
+
+33
+00:01:52.011 --> 00:01:53.544
+Click, click, click.
+
+34
+00:01:53.544 --> 00:01:56.230
+Your steps become a guide, and a video.
+
+35
+00:01:57.226 --> 00:02:00.826
+If you have a role or a project in mind, I'd love to hear from you.
+
+36
+00:02:00.826 --> 00:02:01.856
 Thanks for watching.
 
